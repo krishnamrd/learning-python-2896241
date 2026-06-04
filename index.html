@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishna Donthireddy — Backend Platform Engineer</title>
+  <meta name="description" content="Backend platform engineer with 7 years of experience building enterprise-grade microservices, event-driven systems, and cloud-native APIs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg:          #0D0D0D;
+      --surface:     #141414;
+      --text-body:   #F0EDE6;
+      --text-muted:  #9A9690;
+      --text-dim:    #615E5A;
+      --text-head:   #FFFFFF;
+      --accent:      #00D4C8;
+      --accent-dim:  rgba(0, 212, 200, 0.10);
+      --accent-glow: rgba(0, 212, 200, 0.25);
+      --border:      rgba(240, 237, 230, 0.07);
+      --border-mid:  rgba(240, 237, 230, 0.12);
+      --font-disp:   'Playfair Display', Georgia, serif;
+      --font-body:   'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Grain/noise overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23g)'/%3E%3C/svg%3E");
+      opacity: 0.036;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ─── SCROLLBAR ───────────────────────────────── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 2px; }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      padding: 26px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav.scrolled {
+      background: rgba(13, 13, 13, 0.88);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      padding: 18px 64px;
+      border-bottom-color: var(--border);
+    }
+
+    .nav-name {
+      font-family: var(--font-disp);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-head);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 42px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-links a:hover { color: var(--text-head); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ─── SECTION BASE ────────────────────────────── */
+    .section-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 120px 64px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    h2.section-title {
+      font-family: var(--font-disp);
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--text-head);
+      line-height: 1.15;
+      margin-bottom: 64px;
+    }
+
+    /* ─── HERO ────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 120px 64px 100px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.15s;
+    }
+
+    .hero-name {
+      font-family: var(--font-disp);
+      font-size: clamp(3.8rem, 10vw, 9rem);
+      font-weight: 700;
+      color: var(--text-head);
+      line-height: 0.95;
+      letter-spacing: -0.025em;
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.3s;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 580px;
+      line-height: 1.65;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.45s;
+    }
+
+    .hero-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-body);
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.6s;
+    }
+
+    .hero-role .live-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      animation: livePulse 2.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 42px; left: 64px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: 0.9s;
+    }
+
+    .hero-scroll-hint::before {
+      content: '';
+      display: block;
+      width: 44px; height: 1px;
+      background: var(--text-dim);
+    }
+
+    /* ─── ABOUT ───────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .about-bio p {
+      font-size: 1.02rem;
+      line-height: 1.88;
+      color: var(--text-body);
+      margin-bottom: 22px;
+    }
+
+    .about-bio p:last-child { margin-bottom: 0; }
+
+    .about-bio strong {
+      color: var(--text-head);
+      font-weight: 600;
+    }
+
+    .aside-block { margin-bottom: 44px; }
+    .aside-block:last-child { margin-bottom: 0; }
+
+    .aside-heading {
+      font-family: var(--font-disp);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-head);
+      margin-bottom: 18px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border: 1px solid var(--border-mid);
+      padding: 5px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.02em;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+
+    .tag:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .edu-entry { margin-bottom: 18px; }
+    .edu-entry:last-child { margin-bottom: 0; }
+
+    .edu-degree {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-head);
+      margin-bottom: 3px;
+    }
+
+    .edu-school {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── EXPERIENCE ──────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10px; bottom: 10px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--border) 80%);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 72px;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -38px; top: 9px;
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      outline: 1px solid var(--accent);
+    }
+
+    .tl-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-bottom: 6px;
+    }
+
+    .tl-company {
+      font-family: var(--font-disp);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--text-head);
+    }
+
+    .tl-period {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    .tl-role {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      letter-spacing: 0.02em;
+    }
+
+    .tl-desc p {
+      font-size: 0.95rem;
+      line-height: 1.78;
+      color: var(--text-body);
+      margin-bottom: 10px;
+    }
+
+    .tl-desc p:last-child { margin-bottom: 0; }
+
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .tl-tag {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      background: rgba(240, 237, 230, 0.04);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 2px;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── SKILLS ──────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 56px;
+    }
+
+    .skill-cat h3 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ─── CONTACT ─────────────────────────────────── */
+    .contact-inner { max-width: 620px; }
+
+    .contact-intro {
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text-body);
+      margin-bottom: 52px;
+    }
+
+    .contact-links { display: flex; flex-direction: column; }
+
+    .c-link {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-body);
+      text-decoration: none;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .c-link svg {
+      width: 19px; height: 19px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .c-arrow {
+      margin-left: auto;
+      font-size: 1.1rem;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.22s, transform 0.22s;
+      color: var(--accent);
+    }
+
+    .c-link:hover { color: var(--accent); }
+    .c-link:hover .c-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── ANIMATIONS ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes livePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(0, 212, 200, 0.5); }
+      60%  { box-shadow: 0 0 0 8px rgba(0, 212, 200, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 212, 200, 0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Staggered children */
+    .fade-in.visible .tl-item:nth-child(1) { transition-delay: 0s; }
+    .fade-in.visible .tl-item:nth-child(2) { transition-delay: 0.12s; }
+    .fade-in.visible .skill-cat:nth-child(1) { transition-delay: 0s; }
+    .fade-in.visible .skill-cat:nth-child(2) { transition-delay: 0.06s; }
+    .fade-in.visible .skill-cat:nth-child(3) { transition-delay: 0.12s; }
+    .fade-in.visible .skill-cat:nth-child(4) { transition-delay: 0.18s; }
+    .fade-in.visible .skill-cat:nth-child(5) { transition-delay: 0.24s; }
+    .fade-in.visible .skill-cat:nth-child(6) { transition-delay: 0.30s; }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      nav, nav.scrolled { padding-left: 32px; padding-right: 32px; }
+      #hero { padding-left: 32px; padding-right: 32px; }
+      .hero-scroll-hint { left: 32px; }
+      .section-wrap { padding: 88px 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 52px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 36px 40px; }
+      .footer-inner { padding: 24px 32px; }
+    }
+
+    @media (max-width: 600px) {
+      nav, nav.scrolled { padding-left: 22px; padding-right: 22px; }
+      .nav-links { gap: 22px; }
+      .nav-links a { font-size: 0.72rem; }
+      #hero { padding: 100px 22px 90px; }
+      .hero-scroll-hint { left: 22px; }
+      .section-wrap { padding: 72px 22px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .footer-inner { padding: 20px 22px; flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────── -->
+  <nav id="nav">
+    <a href="#hero" class="nav-name">Krishna</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-eyebrow">Backend Platform Engineer</div>
+    <h1 class="hero-name">Krishna<br>Donthireddy</h1>
+    <p class="hero-tagline">I build the platform infrastructure that teams rely on — scalable microservices, event-driven pipelines, and the invisible systems that keep millions of transactions moving.</p>
+    <div class="hero-role">
+      <span class="live-dot"></span>
+      <span>Senior Software Engineer &mdash; 7-Eleven, Irving TX</span>
+    </div>
+    <div class="hero-scroll-hint">Open to new opportunities</div>
+  </section>
+
+  <!-- ─── ABOUT ─────────────────────────────────────── -->
+  <div id="about" class="section-wrap fade-in">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Who I am</h2>
+    <div class="about-grid">
+      <div class="about-bio">
+        <p>
+          I'm a backend platform engineer with <strong>seven years of experience</strong> designing and delivering enterprise-grade systems at scale. I've spent my career building the platforms that other teams depend on — from event-driven microservices processing over 2 million transactions daily across 13,000+ 7-Eleven retail locations, to telecom backend infrastructure serving over a million users daily at Tata Consultancy Services.
+        </p>
+        <p>
+          My work lives at the intersection of API-first design, cloud-native architecture, and rigorous platform governance. I think carefully about schema design, contract stability, credential lifecycle management, and observability — the unglamorous fundamentals that determine whether a distributed system holds up at 3 AM on Black Friday or quietly falls apart under load. I care about building things that last: standardizing contracts across teams, eliminating technical debt through principled incremental migration, and shipping with zero downtime.
+        </p>
+        <p>
+          I hold an <strong>M.S. in Computer Science</strong> from the University of Texas at Arlington and a <strong>B.E. in Computer Science</strong> from Amrita Vishwa Vidyapeetham. Based in Irving, TX — always curious about the next hard systems problem.
+        </p>
+      </div>
+      <div class="about-sidebar">
+        <div class="aside-block">
+          <div class="aside-heading">Core strengths</div>
+          <div class="tag-cloud">
+            <span class="tag">API-first design</span>
+            <span class="tag">Microservices</span>
+            <span class="tag">Event-driven systems</span>
+            <span class="tag">Platform governance</span>
+            <span class="tag">Cloud-native architecture</span>
+            <span class="tag">RBAC &amp; security</span>
+            <span class="tag">Observability</span>
+            <span class="tag">Zero-downtime migrations</span>
+          </div>
+        </div>
+        <div class="aside-block">
+          <div class="aside-heading">Education</div>
+          <div class="edu-entry">
+            <div class="edu-degree">M.S. Computer Science &amp; Information Sciences</div>
+            <div class="edu-school">University of Texas at Arlington &middot; 2023</div>
+          </div>
+          <div class="edu-entry">
+            <div class="edu-degree">B.E. Computer Science &amp; Engineering</div>
+            <div class="edu-school">Amrita Vishwa Vidyapeetham &middot; 2017</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── EXPERIENCE ─────────────────────────────────── -->
+  <div id="work" class="section-wrap fade-in">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Where I've worked</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-header">
+          <span class="tl-company">7-Eleven</span>
+          <span class="tl-period">Jan 2023 &mdash; Present</span>
+        </div>
+        <div class="tl-role">Senior Software Engineer — Backend Platform &middot; Irving, TX</div>
+        <div class="tl-desc">
+          <p>Designed and delivered the backend platform powering 7-Eleven's internal content and configuration systems — 15+ Node.js and Spring Boot microservices consumed by five or more frontend and product teams. Introduced OpenAPI contract standardization and URI-based versioning that reduced breaking changes by ~60% while improving cross-team integration stability by 25%. Maintained 20+ partner-facing integrations with payment processors and inventory platforms, delivering all milestones 20% ahead of schedule with zero critical defects at go-live.</p>
+          <p>Architected an event-driven pipeline using AWS Lambda, SQS, SNS, and Apache Kafka that propagates real-time product updates across 13,000+ retail locations, processing 2M+ transactions daily at 99.9% message delivery reliability. Configured API Gateway and Apigee Edge with circuit breakers and 1,000 req/s throttling — sustaining 99.95% uptime through Black Friday and holiday peak periods. Centralized credential management for 30+ integrations via AWS Secrets Manager, eliminating all hardcoded secrets and achieving 100% compliance on security audits.</p>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Node.js</span>
+          <span class="tl-tag">Spring Boot</span>
+          <span class="tl-tag">MongoDB</span>
+          <span class="tl-tag">Apache Kafka</span>
+          <span class="tl-tag">AWS Lambda</span>
+          <span class="tl-tag">SQS / SNS</span>
+          <span class="tl-tag">Apigee Edge</span>
+          <span class="tl-tag">Redis</span>
+          <span class="tl-tag">OAuth2 / JWT</span>
+          <span class="tl-tag">Secrets Manager</span>
+          <span class="tl-tag">New Relic</span>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-header">
+          <span class="tl-company">Tata Consultancy Services</span>
+          <span class="tl-period">Jun 2017 &mdash; Mar 2022</span>
+        </div>
+        <div class="tl-role">Software Developer — Backend Systems &middot; Ericsson Project</div>
+        <div class="tl-desc">
+          <p>Built 20+ production-grade REST microservices in Java and Spring Boot serving over 1 million daily users across distributed telecom infrastructure. Automated business workflows with Camunda BPMN 2.0, reducing manual operational effort by 55% across 100,000+ daily workflow instances at 99.8% success rate. Built Kafka-based event streaming pipelines that improved processing efficiency by 35% over prior polling-based approaches.</p>
+          <p>Implemented Apigee Edge API policies for routing, rate limiting, and security across 30+ partner-facing services — with full Swagger/OpenAPI documentation that cut external integration time by 40% and reduced support ticket volume by 50%. Established Jenkins CI/CD pipelines that compressed release cycles from two weeks to three days, achieving 85% code coverage across JUnit, Mockito, and Selenium regression suites.</p>
+        </div>
+        <div class="tl-tags">
+          <span class="tl-tag">Java</span>
+          <span class="tl-tag">Spring Boot</span>
+          <span class="tl-tag">Camunda BPMN</span>
+          <span class="tl-tag">Apache Kafka</span>
+          <span class="tl-tag">Apigee Edge</span>
+          <span class="tl-tag">Docker</span>
+          <span class="tl-tag">AWS EC2</span>
+          <span class="tl-tag">Jenkins</span>
+          <span class="tl-tag">JUnit / Mockito</span>
+          <span class="tl-tag">FreeMarker</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── SKILLS ─────────────────────────────────────── -->
+  <div id="skills" class="section-wrap fade-in">
+    <div class="section-label">Stack</div>
+    <h2 class="section-title">Tools of the trade</h2>
+    <div class="skills-grid">
+
+      <div class="skill-cat">
+        <h3>Backend Engineering</h3>
+        <div class="tag-cloud">
+          <span class="tag">Node.js</span>
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring MVC</span>
+          <span class="tag">Express.js</span>
+          <span class="tag">Camunda BPMN</span>
+          <span class="tag">FreeMarker</span>
+          <span class="tag">Groovy</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <h3>Cloud &amp; Infrastructure</h3>
+        <div class="tag-cloud">
+          <span class="tag">AWS Lambda</span>
+          <span class="tag">API Gateway</span>
+          <span class="tag">SQS / SNS</span>
+          <span class="tag">EC2</span>
+          <span class="tag">S3</span>
+          <span class="tag">ECS</span>
+          <span class="tag">Cognito / IAM</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Serverless Framework</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <h3>Databases &amp; Caching</h3>
+        <div class="tag-cloud">
+          <span class="tag">MongoDB</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">DynamoDB</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Oracle</span>
+          <span class="tag">Neo4J</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <h3>API &amp; Integration</h3>
+        <div class="tag-cloud">
+          <span class="tag">REST / OpenAPI</span>
+          <span class="tag">OAuth2 / JWT</span>
+          <span class="tag">Apigee Edge</span>
+          <span class="tag">Apache Kafka</span>
+          <span class="tag">JMS</span>
+          <span class="tag">Webhooks</span>
+          <span class="tag">AWS Kinesis</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <h3>Platform Governance</h3>
+        <div class="tag-cloud">
+          <span class="tag">Feature flags</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">API versioning</span>
+          <span class="tag">Circuit breakers</span>
+          <span class="tag">Rate limiting</span>
+          <span class="tag">Secrets Manager</span>
+          <span class="tag">SSM Parameter Store</span>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <h3>Observability &amp; DevOps</h3>
+        <div class="tag-cloud">
+          <span class="tag">New Relic (NRQL)</span>
+          <span class="tag">Kibana</span>
+          <span class="tag">Grafana</span>
+          <span class="tag">CloudWatch</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">SonarQube</span>
+          <span class="tag">Git</span>
+          <span class="tag">Maven / Gradle</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── CONTACT ─────────────────────────────────────── -->
+  <div id="contact" class="section-wrap fade-in">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's talk</h2>
+    <div class="contact-inner">
+      <p class="contact-intro">
+        I'm open to senior backend and platform engineering roles where systems scale and architecture depth matter. If you're working on something interesting, reach out &mdash; I'd love to hear about it.
+      </p>
+      <div class="contact-links">
+
+        <a href="mailto:krishnamrd145@gmail.com" class="c-link">
+          <svg viewBox="0 0 24 24"><path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></svg>
+          krishnamrd145@gmail.com
+          <span class="c-arrow">&rarr;</span>
+        </a>
+
+        <a href="https://linkedin.com/in/krishna-donthireddy" target="_blank" rel="noopener noreferrer" class="c-link">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/krishna-donthireddy
+          <span class="c-arrow">&rarr;</span>
+        </a>
+
+        <a href="https://github.com/krishnamrd" target="_blank" rel="noopener noreferrer" class="c-link">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          github.com/krishnamrd
+          <span class="c-arrow">&rarr;</span>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─────────────────────────────────────── -->
+  <footer>
+    <div class="footer-inner">
+      <p>&copy; 2026 Krishna Mohan Reddy Donthireddy</p>
+      <p>Irving, TX</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Intersection observer — fade sections in
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
